@@ -340,6 +340,34 @@ function escapeHTML(value){
     return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
   });
 }
+</script><script>
+const FINOVA_API = "https://finova-brain-v2.appsfinova.workers.dev/chat";
+
+async function askFINOVA(message, mode = "general") {
+  try {
+    const response = await fetch(FINOVA_API, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        message: message,
+        mode: mode
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.detail || data.error || "AI request failed");
+    }
+
+    return data.reply;
+  } catch (error) {
+    console.error("FINOVA:", error);
+    return "FINOVA sedang mengalami gangguan: " + error.message;
+  }
+}
 </script>
 </body>
 </html>

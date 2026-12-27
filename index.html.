@@ -1,0 +1,514 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050914">
+<title>FINOVA — Infinite Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#050914;
+  --panel:#0a1222;
+  --panel2:#0d192b;
+  --gold:#f4c75e;
+  --gold2:#ffdf8b;
+  --blue:#40aaff;
+  --text:#f4f6fc;
+  --muted:#8d9ab0;
+  --line:rgba(177,193,222,.17);
+  --green:#29dc9a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+button,input{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.app{min-height:100vh}
+.sidebar{
+  position:fixed;inset:0 auto 0 0;width:204px;
+  background:rgba(4,9,19,.97);
+  border-right:1px solid var(--line);
+  padding:20px 13px;z-index:20;
+  display:flex;flex-direction:column;
+}
+.brand{padding:5px 12px 25px}
+.brand-mark{
+  font-family:Orbitron,sans-serif;font-size:39px;font-weight:900;
+  font-style:italic;color:var(--gold);
+  text-shadow:0 0 18px #f4c75e88;
+}
+.brand-name{font-size:19px;font-weight:900;letter-spacing:1px}
+.brand-tag{font-size:9px;color:var(--muted);letter-spacing:1.5px}
+.nav{display:grid;gap:5px}
+.nav a{
+  display:flex;align-items:center;gap:12px;padding:12px 11px;
+  color:#c2cada;font-size:12px;border:1px solid transparent;
+  border-radius:10px;transition:.25s;
+}
+.nav a:hover,.nav a.active{
+  color:var(--gold2);
+  background:linear-gradient(90deg,#b17d253c,#d8a83c0c);
+  border-color:#e6b84d77;
+  box-shadow:inset 0 0 16px #e9b94b12;
+}
+.nav-icon{width:19px;text-align:center;font-size:17px}
+.ai-tag{
+  font-size:8px;background:var(--gold);color:#1a1204;
+  border-radius:4px;padding:3px 5px;font-weight:900;
+}
+.premium-side{
+  margin-top:auto;border:1px solid #d8a83c77;
+  background:linear-gradient(145deg,#3a2a12,#0c1321 65%);
+  border-radius:13px;padding:14px 11px;
+}
+.premium-side strong{color:var(--gold)}
+.premium-side p{font-size:10px;color:var(--muted);margin:7px 0 12px}
+.gold-btn{
+  background:linear-gradient(110deg,#ffe28d,#e5a82f);
+  border:1px solid #ffe7a5;color:#201605;
+  padding:11px 17px;border-radius:9px;font-weight:900;
+  box-shadow:0 0 20px #e9b44235;
+  transition:.2s;
+}
+.gold-btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.side-footer{font-size:9px;color:#617087;margin-top:18px;text-align:center}
+.main{margin-left:204px;padding:0 22px 25px;max-width:1800px}
+.topbar{
+  height:69px;display:flex;align-items:center;justify-content:space-between;
+  gap:15px;position:relative;z-index:5;
+}
+.search{
+  display:flex;align-items:center;gap:10px;
+  width:min(490px,55%);background:#0b1424;
+  border:1px solid var(--line);border-radius:30px;padding:12px 16px;
+}
+.search span{color:var(--gold);font-size:18px}
+.search input{background:none;border:0;outline:0;color:white;width:100%;font-size:12px}
+.top-actions{display:flex;align-items:center;gap:17px;font-size:11px}
+.online{color:var(--green)}
+.online:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:7px;box-shadow:0 0 9px var(--green)}
+.premium-pill{border:1px solid #d7a83d88;color:var(--gold);border-radius:30px;padding:8px 13px}
+.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(145deg,#263e63,#101b32);border:1px solid var(--blue);display:grid;place-items:center}
+.mobile-menu{display:none;background:none;color:var(--gold);border:0;font-size:24px}
+.hero{
+  min-height:330px;position:relative;overflow:hidden;
+  border-radius:17px;border:1px solid #41658c33;
+  background:
+    radial-gradient(ellipse at 66% 48%,#17477766 0%,transparent 42%),
+    linear-gradient(105deg,#07101e 5%,#071426 54%,#050914);
+  display:grid;grid-template-columns:1.15fr .85fr;align-items:center;
+  padding:27px 27px 25px;gap:15px;
+}
+.hero:before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(#c5d9ff 1px,transparent 1px);
+  background-size:61px 61px;opacity:.22;
+}
+.hero-copy{position:relative;z-index:2}
+.eyebrow{
+  display:inline-flex;gap:8px;align-items:center;
+  border:1px solid #d4a73c77;border-radius:30px;
+  color:var(--gold2);padding:7px 12px;font-size:10px;
+  background:#dcae2812;margin-bottom:14px;
+}
+.hero h1{
+  font-family:Orbitron,Inter,sans-serif;
+  font-size:clamp(37px,5vw,67px);font-weight:900;
+  letter-spacing:-3px;line-height:1.1;
+  background:linear-gradient(110deg,#fff0b6,#e6aa38 55%,#fff0b6);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 17px #e7ad4260);
+}
+.hero h2{font-size:clamp(18px,2.2vw,27px);margin:8px 0;color:#fff;font-weight:800}
+.hero h2 span{color:var(--gold)}
+.hero-copy p{color:#b7c3d5;font-size:13px;line-height:1.7;max-width:450px}
+.hero-buttons{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+.outline-btn{border:1px solid #8296b555;background:#101b2b;color:white;padding:11px 16px;border-radius:30px;font-size:11px}
+.planet-stage{height:285px;position:relative;display:grid;place-items:center}
+.planet{
+  width:205px;height:205px;border-radius:50%;position:relative;
+  background:
+    radial-gradient(circle at 30% 27%,#9ed5ff 0%,#28699d 20%,#123b65 48%,#061629 72%,#020814 100%);
+  box-shadow:inset -28px -20px 45px #000d,0 0 40px #249bff66,0 0 90px #2388d733;
+  overflow:hidden;
+}
+.planet:before{
+  content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(155deg,transparent 0 17px,#c6e4ff15 18px 20px,transparent 22px 35px);
+  border-radius:50%;
+}
+.planet:after{
+  content:"";position:absolute;inset:20% 5%;border-radius:50%;
+  background:radial-gradient(ellipse at 35% 40%,#d5e8ff44,transparent 60%);
+}
+.orbit{
+  position:absolute;width:300px;height:94px;border:2px solid #e5b74e;
+  border-radius:50%;transform:rotate(-23deg);
+  box-shadow:0 0 12px #e5b74e77,inset 0 0 10px #e5b74e33;
+}
+.orbit.two{width:345px;height:125px;transform:rotate(22deg);border-color:#52aaff99}
+.orbit.three{width:255px;height:75px;transform:rotate(70deg);border-color:#e5b74e77}
+.planet-logo{
+  position:absolute;font-family:Orbitron,sans-serif;font-size:87px;
+  font-style:italic;font-weight:900;color:#ffe18a;
+  text-shadow:0 0 15px #ffc64d,0 0 38px #eaa52d;
+  z-index:3;
+}
+.city-glow{
+  position:absolute;bottom:0;width:100%;height:55px;
+  background:linear-gradient(0deg,#d18c2c33,transparent);
+  filter:blur(12px);
+}
+.brain-card{
+  position:absolute;right:20px;top:20px;width:270px;
+  border:1px solid #d9ad5588;border-radius:15px;
+  background:linear-gradient(145deg,#101a2bdc,#050b17ed);
+  box-shadow:0 0 30px #d5a43b18,inset 0 0 25px #e3b54b0b;
+  padding:17px;z-index:4;
+}
+.brain-title{display:flex;justify-content:space-between;align-items:center}
+.brain-title strong{font-size:14px;color:var(--gold2)}
+.brain-art{font-size:31px;filter:drop-shadow(0 0 10px #f4c75e)}
+.brain-card small{color:var(--green);font-size:10px}
+.brain-message{font-size:11px;color:#d8e1f0;line-height:1.6;margin:13px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:9px;border:1px solid #7087a555;background:#111e31;padding:7px 9px;border-radius:30px;color:#e5eaf4}
+.brain-input{display:flex;margin-top:12px;gap:5px}
+.brain-input input{min-width:0;width:100%;background:#080f1d;border:1px solid var(--line);border-radius:9px;padding:10px;color:white;font-size:10px;outline:0}
+.brain-input button{border:0;border-radius:8px;background:var(--gold);padding:0 13px;color:#1a1204}
+.section-label{font-size:10px;letter-spacing:1.7px;color:var(--muted);margin:20px 0 10px;text-transform:uppercase}
+.module-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.module{
+  background:linear-gradient(145deg,#111f33,#080f1d);
+  border:1px solid #7185a444;border-radius:12px;padding:14px 11px;
+  min-height:88px;display:flex;align-items:center;gap:10px;
+  transition:.25s;position:relative;overflow:hidden;
+}
+.module:hover{border-color:#dcb24c;transform:translateY(-3px);box-shadow:0 8px 24px #0008,0 0 16px #dcb24c18}
+.module-icon{font-size:25px;color:var(--gold);filter:drop-shadow(0 0 7px #e7b64766)}
+.module strong{font-size:11px;display:block}
+.module small{font-size:9px;color:var(--muted);display:block;margin-top:5px}
+.hot{position:absolute;right:7px;top:6px;background:#f25a45;color:white;border-radius:5px;padding:3px 5px;font-size:8px}
+.dashboard-grid{
+  display:grid;grid-template-columns:1.25fr .8fr 1.05fr .9fr;
+  gap:12px;margin-top:13px;
+}
+.panel{
+  min-width:0;background:linear-gradient(145deg,#0d192b,#080f1b);
+  border:1px solid #7285a044;border-radius:14px;padding:15px;
+  box-shadow:inset 0 0 20px #8abaff05;
+}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:13px}
+.panel-head strong{font-size:13px}
+.panel-head span{font-size:9px;color:var(--gold)}
+.live{color:var(--green)!important;background:#19d99515;border-radius:20px;padding:6px 9px}
+.asset-tabs{display:flex;gap:5px;overflow:auto;margin-bottom:12px}
+.asset-tabs button{white-space:nowrap;background:#07101d;border:1px solid var(--line);color:#bdc9d9;padding:7px 10px;border-radius:20px;font-size:9px}
+.asset-tabs button.selected{background:linear-gradient(110deg,#ffe28d,#dfa52d);color:#241803;border-color:#f5d17b;font-weight:900}
+.price{font-size:27px;font-weight:800;letter-spacing:-1px}
+.change{font-size:10px;color:var(--green);margin-left:7px}
+.chart{width:100%;height:115px;margin-top:10px;overflow:visible}
+.chart-grid{stroke:#8ea0ba1e;stroke-width:1}
+.chart-line{fill:none;stroke:#f6c75a;stroke-width:2.5;filter:drop-shadow(0 0 5px #f5c75a)}
+.chart-fill{fill:url(#chartGradient)}
+.chart-bottom{display:flex;justify-content:space-between;margin-top:5px}
+.chart-bottom button{background:#101c2e;color:#b9c5d6;border:0;padding:6px 8px;border-radius:6px;font-size:9px}
+.chart-bottom button:first-child{background:var(--gold);color:#211604}
+.tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tool{
+  min-height:72px;border:1px solid #526a9144;background:#0a1424;
+  border-radius:10px;display:grid;place-items:center;text-align:center;padding:8px 3px;
+}
+.tool span{font-size:22px;color:var(--gold)}
+.tool small{font-size:9px;color:#d3ddec;margin-top:4px}
+.tool:hover{border-color:var(--gold)}
+.news-feature{display:flex;gap:10px;margin-bottom:12px}
+.news-img{width:85px;min-width:85px;height:75px;border-radius:9px;background:linear-gradient(135deg,#5b4219,#e4ad3f,#171f2f);display:grid;place-items:center;font-size:31px}
+.news-feature strong{font-size:11px;line-height:1.5}
+.news-feature p{font-size:9px;color:var(--muted);margin-top:6px;line-height:1.5}
+.news-row{border-top:1px solid var(--line);padding:9px 0;font-size:10px;display:flex;gap:8px;align-items:center}
+.news-row span{color:var(--gold)}
+.portfolio-total{font-size:22px;font-weight:800;margin:8px 0 3px}
+.portfolio-change{font-size:10px;color:var(--green)}
+.mini-chart{width:100%;height:58px;margin:10px 0}
+.asset-row{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:10px}
+.asset-row span:last-child{color:var(--green)}
+.bottom-grid{display:grid;grid-template-columns:1.2fr 1fr 1.2fr;gap:12px;margin-top:13px}
+.bottom-card{
+  min-height:105px;border:1px solid #d6ae4b66;border-radius:13px;
+  background:linear-gradient(120deg,#2b2113,#0c1524 65%);
+  padding:16px;display:flex;align-items:center;gap:14px;overflow:hidden;
+}
+.bottom-icon{font-size:36px;color:var(--gold)}
+.bottom-card strong{font-size:12px;color:var(--gold2)}
+.bottom-card p{font-size:10px;color:#b6c3d5;margin-top:6px;line-height:1.5}
+.progress{height:6px;background:#1a2940;border-radius:20px;margin-top:12px;overflow:hidden}
+.progress span{display:block;width:72%;height:100%;background:linear-gradient(90deg,#d99b29,#ffe28c);border-radius:20px}
+.quote{background:linear-gradient(110deg,#101e31,#16243c);border-color:#5e80a966}
+.quote strong{font-size:15px;color:white}
+.footer{text-align:center;color:#5e6c82;font-size:9px;padding:25px}
+.toast{
+  position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);
+  opacity:0;background:#17253a;border:1px solid #d7ad4b;color:white;
+  padding:12px 18px;border-radius:10px;font-size:12px;z-index:99;transition:.3s;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:1250px){
+ .dashboard-grid{grid-template-columns:1fr 1fr}
+ .module-grid{grid-template-columns:repeat(3,1fr)}
+ .brain-card{width:245px}
+}
+@media(max-width:850px){
+ .sidebar{transform:translateX(-105%);transition:.3s}
+ .sidebar.open{transform:translateX(0)}
+ .main{margin-left:0;padding:0 13px 20px}
+ .mobile-menu{display:block}
+ .topbar{height:62px}
+ .hero{grid-template-columns:1fr;min-height:490px;padding:22px}
+ .hero-copy{padding-right:0}
+ .planet-stage{height:215px}
+ .brain-card{position:relative;right:auto;top:auto;width:100%;margin-top:-4px}
+ .hero{display:block}
+ .hero-copy{margin-bottom:15px}
+ .planet-stage{position:absolute;right:0;top:40px;width:48%;opacity:.5;z-index:0}
+ .hero-copy{z-index:2}
+ .module-grid{grid-template-columns:repeat(2,1fr)}
+ .dashboard-grid{grid-template-columns:1fr 1fr}
+ .bottom-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+ .top-actions{gap:9px}
+ .premium-pill{display:none}
+ .search{width:65%;padding:10px}
+ .hero{min-height:0;padding:20px 15px}
+ .hero h1{font-size:39px;letter-spacing:-2px}
+ .hero-copy p{font-size:11px}
+ .planet-stage{opacity:.25;width:60%}
+ .brain-card{margin-top:18px}
+ .module-grid{gap:7px}
+ .module{min-height:75px;padding:10px 7px;gap:7px}
+ .module-icon{font-size:20px}
+ .module strong{font-size:10px}
+ .module small{font-size:8px}
+ .dashboard-grid,.bottom-grid{grid-template-columns:1fr}
+ .panel{padding:13px}
+ .price{font-size:24px}
+ .bottom-card{min-height:95px}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="brand-mark">F</div>
+    <div class="brand-name">FINOVA</div>
+    <div class="brand-tag">INFINITE INTELLIGENCE</div>
+  </div>
+
+  <nav class="nav">
+    <a href="#home" class="active"><span class="nav-icon">⌂</span>Home</a>
+    <a href="#brain"><span class="nav-icon">✧</span>FINOVA Brain <span class="ai-tag">AI</span></a>
+    <a href="#research"><span class="nav-icon">⌕</span>Research</a>
+    <a href="#market"><span class="nav-icon">▥</span>Market</a>
+    <a href="#live"><span class="nav-icon">▷</span>Live Center</a>
+    <a href="#creative"><span class="nav-icon">◉</span>Creative Studio</a>
+    <a href="#developer"><span class="nav-icon">⌘</span>Developer Hub</a>
+    <a href="#tools"><span class="nav-icon">▦</span>Tools</a>
+    <a href="#portfolio"><span class="nav-icon">♙</span>Portfolio</a>
+    <a href="#settings"><span class="nav-icon">⚙</span>Settings</a>
+  </nav>
+
+  <div class="premium-side">
+    <strong>♛ FINOVA Premium</strong>
+    <p>Unlock more potential and explore more possibilities.</p>
+    <button class="gold-btn" onclick="notify('Premium akan segera hadir!')">Upgrade Now →</button>
+  </div>
+  <div class="side-footer">© 2026 FINOVA. Infinite Intelligence.</div>
+</aside>
+
+<main class="main" id="home">
+  <header class="topbar">
+    <button class="mobile-menu" onclick="toggleMenu()">☰</button>
+    <div class="search"><span>⌕</span><input id="globalSearch" placeholder="Search anything in FINOVA..."></div>
+    <div class="top-actions">
+      <span class="premium-pill">♛ Premium</span>
+      <span class="online">Online</span>
+      <span>♧</span>
+      <div class="avatar">◉</div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">✦ THE NEXT-GEN AI PLATFORM</div>
+      <h1>FINOVA</h1>
+      <h2>Smarter. Faster. <span>Infinite.</span></h2>
+      <p>Satu platform, tanpa batas, untuk belajar, berinvestasi, berkarya, dan meraih masa depan lebih baik.</p>
+      <div class="hero-buttons">
+        <button class="gold-btn" onclick="document.querySelector('#modules').scrollIntoView({behavior:'smooth'})">Mulai Sekarang →</button>
+        <button class="outline-btn" onclick="notify('Demo FINOVA segera hadir!')">▷ Jelajahi Fitur</button>
+      </div>
+    </div>
+
+    <div class="planet-stage">
+      <div class="orbit"></div><div class="orbit two"></div><div class="orbit three"></div>
+      <div class="planet"></div>
+      <div class="planet-logo">F</div>
+      <div class="city-glow"></div>
+    </div>
+
+    <div class="brain-card" id="brain">
+      <div class="brain-title">
+        <div><strong>FINOVA Brain</strong> <span class="ai-tag">AI</span></div>
+        <div class="brain-art">♧</div>
+      </div>
+      <small>● Online · Your Intelligent AI Assistant</small>
+      <div class="brain-message">Halo! Selamat datang di FINOVA. Ada yang bisa gue bantu hari ini?</div>
+      <div class="chips">
+        <button class="chip" onclick="fillQuestion('Analisis XAUUSD')">Analisis XAUUSD</button>
+        <button class="chip" onclick="fillQuestion('Belajar trading')">Belajar Trading</button>
+        <button class="chip" onclick="fillQuestion('Riset market')">Riset Market</button>
+      </div>
+      <form class="brain-input" id="chatForm">
+        <input id="chatInput" placeholder="Tanyakan apa saja...">
+        <button type="submit">➤</button>
+      </form>
+    </div>
+  </section>
+
+  <div class="section-label" id="modules">Explore the FINOVA ecosystem</div>
+  <section class="module-grid">
+    <a class="module" href="#market"><span class="hot">HOT</span><span class="module-icon">♟</span><div><strong>Trading Hub</strong><small>Analisis & Strategi</small></div></a>
+    <a class="module" href="#brain"><span class="module-icon">◉</span><div><strong>AI Assistant</strong><small>Chat dengan AI</small></div></a>
+    <a class="module" href="#research"><span class="module-icon">⌕</span><div><strong>Research Pro</strong><small>Riset Mendalam</small></div></a>
+    <a class="module" href="#creative"><span class="module-icon">◉</span><div><strong>Creative Studio</strong><small>Berkarya Tanpa Batas</small></div></a>
+    <a class="module" href="#developer"><span class="module-icon">⌘</span><div><strong>Developer Tools</strong><small>Build Your Ideas</small></div></a>
+    <a class="module" href="#portfolio"><span class="module-icon">▤</span><div><strong>Finance Planner</strong><small>Atur Masa Depan</small></div></a>
+  </section>
+
+  <section class="dashboard-grid">
+    <div class="panel" id="market">
+      <div class="panel-head"><strong>▥ Market Overview</strong><span class="live">● DEMO DATA</span></div>
+      <div class="asset-tabs">
+        <button class="selected">XAUUSD</button><button>BTC</button><button>EURUSD</button><button>USDJPY</button><button>NASDAQ</button>
+      </div>
+      <div><span class="price">3,645.76</span><span class="change">▲ +12.34 (+0.34%)</span></div>
+      <svg class="chart" viewBox="0 0 400 120" preserveAspectRatio="none">
+        <defs><linearGradient id="chartGradient" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#f3c45b" stop-opacity=".4"/><stop offset="100%" stop-color="#f3c45b" stop-opacity="0"/></linearGradient></defs>
+        <path class="chart-grid" d="M0 20H400 M0 50H400 M0 80H400 M0 110H400"/>
+        <path class="chart-fill" d="M0 92 L18 83 L35 90 L50 67 L65 76 L83 57 L99 70 L117 48 L132 63 L150 52 L166 59 L182 41 L199 55 L215 39 L231 49 L248 30 L264 42 L280 25 L298 45 L314 29 L330 37 L348 15 L365 27 L382 12 L400 18 L400 120 L0 120Z"/>
+        <path class="chart-line" d="M0 92 L18 83 L35 90 L50 67 L65 76 L83 57 L99 70 L117 48 L132 63 L150 52 L166 59 L182 41 L199 55 L215 39 L231 49 L248 30 L264 42 L280 25 L298 45 L314 29 L330 37 L348 15 L365 27 L382 12 L400 18"/>
+      </svg>
+      <div class="chart-bottom"><button>1D</button><button>1W</button><button>1M</button><button>3M</button><button>6M</button><button>1Y</button></div>
+    </div>
+
+    <div class="panel" id="tools">
+      <div class="panel-head"><strong>✧ Quick Tools</strong><span>View All →</span></div>
+      <div class="tools-grid">
+        <button class="tool" onclick="notify('Calculator segera hadir')"><span>▦</span><small>Calculator</small></button>
+        <button class="tool" onclick="notify('Economic Calendar segera hadir')"><span>▣</span><small>Economic Calendar</small></button>
+        <button class="tool" onclick="notify('Risk Manager segera hadir')"><span>◉</span><small>Risk Manager</small></button>
+        <button class="tool" onclick="notify('Pip Tracker segera hadir')"><span>◎</span><small>Pip Tracker</small></button>
+        <button class="tool" onclick="notify('Strategy Builder segera hadir')"><span>⌘</span><small>Strategy Builder</small></button>
+        <button class="tool" onclick="notify('Market Alert segera hadir')"><span>♧</span><small>Market Alert</small></button>
+      </div>
+    </div>
+
+    <div class="panel" id="research">
+      <div class="panel-head"><strong>✧ FINOVA Insights</strong><span>See All →</span></div>
+      <div class="news-feature">
+        <div class="news-img">◆</div>
+        <div><strong>Global Market Intelligence</strong><p>Insight dan riset akan hadir setelah koneksi sumber data diaktifkan.</p></div>
+      </div>
+      <div class="news-row"><span>◈</span> Research & Knowledge Center</div>
+      <div class="news-row"><span>◈</span> Economic & Market Briefing</div>
+      <div class="news-row"><span>◈</span> Technology & AI Updates</div>
+    </div>
+
+    <div class="panel" id="portfolio">
+      <div class="panel-head"><strong>♧ Portfolio</strong><span>DEMO</span></div>
+      <div class="portfolio-total">Rp 0</div>
+      <div class="portfolio-change">Portfolio tracker belum terhubung</div>
+      <svg class="mini-chart" viewBox="0 0 200 55" preserveAspectRatio="none">
+        <path d="M0 44 L20 35 L40 39 L60 24 L80 31 L100 15 L120 24 L140 12 L160 20 L180 7 L200 10" fill="none" stroke="#31dba1" stroke-width="2"/>
+      </svg>
+      <div class="asset-row"><span>🟡 XAUUSD</span><span>—</span></div>
+      <div class="asset-row"><span>₿ BTC</span><span>—</span></div>
+      <div class="asset-row"><span>◆ ETH</span><span>—</span></div>
+      <div class="asset-row"><span>💵 USD/IDR</span><span>—</span></div>
+    </div>
+  </section>
+
+  <section class="bottom-grid">
+    <div class="bottom-card">
+      <div class="bottom-icon">♛</div>
+      <div><strong>FINOVA Premium</strong><p>Unlock more potential. Explore a smarter experience.</p><button class="gold-btn" style="margin-top:10px" onclick="notify('Premium segera hadir!')">Upgrade Now →</button></div>
+    </div>
+    <div class="bottom-card">
+      <div class="bottom-icon">✧</div>
+      <div style="width:100%"><strong>Your Journey with FINOVA</strong><p>Learn · Practice · Grow</p><div class="progress"><span></span></div><p>Build your future, one step at a time.</p></div>
+    </div>
+    <div class="bottom-card quote">
+      <div><strong>“A greater future begins with greater knowledge.”</strong><p>— FINOVA · Infinite Intelligence</p></div>
+    </div>
+  </section>
+
+  <footer class="footer">© 2026 FINOVA · INFINITE INTELLIGENCE · THINK BEYOND LIMITS</footer>
+</main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+function notify(message){
+  const toast=document.getElementById('toast');
+  toast.textContent=message;
+  toast.classList.add('show');
+  clearTimeout(window.toastTimer);
+  window.toastTimer=setTimeout(()=>toast.classList.remove('show'),2600);
+}
+function toggleMenu(){
+  document.getElementById('sidebar').classList.toggle('open');
+}
+function fillQuestion(text){
+  document.getElementById('chatInput').value=text;
+  document.getElementById('chatInput').focus();
+}
+document.getElementById('chatForm').addEventListener('submit',async function(e){
+  e.preventDefault();
+  const input=document.getElementById('chatInput');
+  const message=input.value.trim();
+  if(!message)return;
+  notify('FINOVA Brain belum dihubungkan. Integrasi AI akan dilakukan pada tahap berikutnya.');
+  input.value='';
+});
+document.querySelectorAll('.nav a').forEach(link=>{
+  link.addEventListener('click',()=>{
+    document.querySelectorAll('.nav a').forEach(a=>a.classList.remove('active'));
+    link.classList.add('active');
+    if(window.innerWidth<=850)document.getElementById('sidebar').classList.remove('open');
+  });
+});
+document.getElementById('globalSearch').addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&e.target.value.trim()){
+    fillQuestion(e.target.value.trim());
+    document.getElementById('brain').scrollIntoView({behavior:'smooth'});
+    notify('Pertanyaan dipindahkan ke FINOVA Brain');
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080e19">
+<title>FINOVA | Financial Intelligence</title>
+<style>
+:root {
+  --bg:#080e19;
+  --panel:#101a29;
+  --panel2:#142237;
+  --gold:#d9b66b;
+  --text:#edf2fa;
+  --muted:#8290a5;
+  --line:#253348;
+  --green:#35c995;
+  --red:#ef737b;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,sans-serif;
+}
+header{
+  padding:19px 17px;border-bottom:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:center;
+  position:sticky;top:0;background:#080e19;z-index:5;
+}
+.logo{font-size:23px;font-weight:800;letter-spacing:2px}
+.logo span{color:var(--gold)}
+.status{font-size:10px;color:var(--green)}
+main{padding:19px 15px 90px;max-width:950px;margin:auto}
+h1{font-size:25px;margin:12px 0 5px}
+.sub{color:var(--muted);font-size:13px}
+.section{margin-top:25px}
+.section-title{font-size:16px;font-weight:bold;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.card{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:13px;padding:15px;
+}
+.card small{color:var(--muted)}
+.value{font-size:21px;font-weight:bold;margin:9px 0}
+.green{color:var(--green)}
+.red{color:var(--red)}
+.gold{color:var(--gold)}
+.market{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 0;border-bottom:1px solid var(--line)
+}
+.market strong{font-size:14px}
+.market span{font-size:13px;color:var(--muted)}
+button{
+  background:var(--gold);color:#101522;border:0;
+  border-radius:8px;padding:12px 15px;font-weight:bold;
+  cursor:pointer;
+}
+input,select,textarea{
+  width:100%;padding:12px;background:#0a1321;
+  color:white;border:1px solid var(--line);
+  border-radius:8px;margin:7px 0 12px;
+}
+textarea{min-height:100px;resize:vertical}
+label{font-size:12px;color:var(--muted)}
+.result{
+  background:#0a1321;border:1px solid var(--line);
+  padding:13px;border-radius:9px;margin-top:12px;
+  white-space:pre-wrap;line-height:1.6;font-size:13px;
+}
+nav{
+  position:fixed;bottom:0;left:0;right:0;
+  background:#101a29;border-top:1px solid var(--line);
+  display:flex;justify-content:space-around;padding:12px 3px;
+  z-index:10;
+}
+nav a{font-size:11px;color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--gold)}
+footer{text-align:center;color:var(--muted);font-size:10px;padding:25px}
+@media(min-width:650px){
+  .grid{grid-template-columns:repeat(4,1fr)}
+  main{padding-top:30px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">FINO<span>VA</span></div>
+  <div class="status">● SYSTEM ONLINE</div>
+</header>
+
+<main>
+  <h1>Financial Intelligence</h1>
+  <div class="sub">Your institutional financial research terminal.</div>
+
+  <section class="section">
+    <div class="section-title">Overview</div>
+    <div class="grid">
+      <div class="card">
+        <small>Market Status</small>
+        <div class="value gold">DEMO</div>
+        <small>Live feed not connected</small>
+      </div>
+      <div class="card">
+        <small>AI Engine</small>
+        <div class="value green">READY</div>
+        <small>Interface prototype</small>
+      </div>
+      <div class="card">
+        <small>Risk Monitor</small>
+        <div class="value">ACTIVE</div>
+        <small>Local calculator</small>
+      </div>
+      <div class="card">
+        <small>Platform</small>
+        <div class="value gold">v1.0</div>
+        <small>FINOVA Terminal</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="markets">
+    <div class="section-title">Market Intelligence</div>
+    <div class="card">
+      <div class="market">
+        <div><strong>XAUUSD</strong><br><span>Gold / US Dollar</span></div>
+        <strong class="gold">DEMO DATA</strong>
+      </div>
+      <div class="market">
+        <div><strong>EURUSD</strong><br><span>Euro / US Dollar</span></div>
+        <strong class="gold">DEMO DATA</strong>
+      </div>
+      <div class="market">
+        <div><strong>BTCUSD</strong><br><span>Bitcoin / US Dollar</span></div>
+        <strong class="gold">DEMO DATA</strong>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="research">
+    <div class="section-title">FINOVA Research Desk</div>
+    <div class="card">
+      <small>Research topic</small>
+      <textarea id="question" placeholder="Example: Explain how Federal Reserve interest rates affect gold prices."></textarea>
+      <button onclick="research()">Generate Research Brief</button>
+      <div class="result" id="answer">Your research brief will appear here.</div>
+    </div>
+  </section>
+
+  <section class="section" id="risk">
+    <div class="section-title">Risk Management Calculator</div>
+    <div class="card">
+      <label>Account balance (USD)</label>
+      <input id="balance" type="number" value="100">
+      <label>Risk percentage (%)</label>
+      <input id="riskPercent" type="number" value="1" step="0.1">
+      <label>Stop loss distance (points)</label>
+      <input id="stop" type="number" value="100">
+      <button onclick="calculateRisk()">Calculate Risk</button>
+      <div class="result" id="riskResult">Enter your values to calculate.</div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="section-title">About FINOVA</div>
+    <div class="card">
+      <div class="value gold">FINOVA</div>
+      <p class="sub">Institutional Financial Intelligence Platform.</p>
+      <p class="sub">Built to support research, financial education and responsible risk management.</p>
+      <small>AI connection: Not connected yet.</small>
+    </div>
+  </section>
+
+  <footer>
+    FINOVA TERMINAL v1.0<br>
+    Prototype • Demo data only • Not investment advice
+  </footer>
+</main>
+
+<nav>
+  <a href="#">Overview</a>
+  <a href="#markets">Markets</a>
+  <a href="#research">Research</a>
+  <a href="#risk">Risk</a>
+  <a href="#about">About</a>
+</nav>
+
+<script>
+function research(){
+  const q=document.getElementById("question").value.trim();
+  const out=document.getElementById("answer");
+  if(!q){out.textContent="Please enter a research topic.";return;}
+  out.textContent=
+    "FINOVA RESEARCH BRIEF\n\n"+
+    "Topic: "+q+"\n\n"+
+    "Status: Local prototype\n\n"+
+    "This is a placeholder research brief. FINOVA Brain is not connected to a real AI model yet. An AI API and secure backend are required for genuine AI research.\n\n"+
+    "Always verify financial information using reliable sources.";
+}
+function calculateRisk(){
+  const b=Number(document.getElementById("balance").value);
+  const p=Number(document.getElementById("riskPercent").value);
+  const s=Number(document.getElementById("stop").value);
+  const out=document.getElementById("riskResult");
+  if(b<=0||p<=0||p>100||s<=0){
+    out.textContent="Please enter valid positive values.";
+    return;
+  }
+  const amount=b*p/100;
+  out.textContent=
+    "RISK ANALYSIS\n\n"+
+    "Account balance: $"+b.toFixed(2)+
+    "\nRisk: "+p+"%"+
+    "\nMaximum planned loss: $"+amount.toFixed(2)+
+    "\nStop loss distance: "+s+
+    " points\n\nPosition sizing still requires instrument-specific contract and point-value information.";
+}
+</script>
+</body>
+</html>
